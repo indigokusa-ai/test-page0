@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>테스트 페이지</title>
+  <script>
+    (function() {
+      const targetBase = "https://indigokusa-ai.github.io/test-page2/";
+      const referrer = document.referrer;
+
+      // 이전 페이지(referrer)가 targetBase로 시작하지 않으면 리다이렉트 실행
+      if (!referrer || !referrer.startsWith(targetBase)) {
+        const currentUrl = encodeURIComponent(window.location.href);
+        window.location.replace(targetBase + "?return_url=" + currentUrl);
+      }
+    })();
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -32,10 +44,8 @@
   </style>
 </head>
 <body>
-
   <div class="box">
     테스트 페이지
   </div>
-
 </body>
 </html>
