@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 모바일 캐시 방지 -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>테스트 페이지</title>
   <script>
     (function() {
       const targetBase = "https://indigokusa-ai.github.io/test-page2/";
-      const referrer = document.referrer;
+      const referrer = document.referrer || "";
 
-      // 이전 페이지(referrer)가 targetBase로 시작하지 않으면 리다이렉트 실행
-      if (!referrer || !referrer.startsWith(targetBase)) {
+      // test-page2에서 넘어온 것이 아니면 무조건 이동
+      if (referrer.indexOf("indigokusa-ai.github.io/test-page2") === -1) {
         const currentUrl = encodeURIComponent(window.location.href);
-        window.location.replace(targetBase + "?return_url=" + currentUrl);
+        const redirectUrl = targetBase + "?return_url=" + currentUrl;
+        
+        // 모바일 인앱 브라우저 호환성을 위해 href와 replace 병행
+        window.location.href = redirectUrl;
       }
     })();
   </script>
