@@ -3,39 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 모바일 캐시 방지 -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <title>테스트 페이지</title>
-  <script>
-    (function() {
-      const targetBase = "https://indigokusa-ai.github.io/test-page2/";
-      const referrer = document.referrer || "";
-      
-      let isStorageReturned = false;
-      try {
-        isStorageReturned = sessionStorage.getItem("visited_test_page2") === "1";
-      } catch (e) {}
-
-      // 모바일 인앱 브라우저에서도 유지되는 window.name 확인
-      const isWindowReturned = window.name === "visited_test_page2";
-      const isReferrerReturned = referrer.indexOf("indigokusa-ai.github.io/test-page2") !== -1;
-
-      // 세 가지 흔적 중 하나라도 있으면 이동하지 않고 현재 페이지 표시
-      if (!isStorageReturned && !isWindowReturned && !isReferrerReturned) {
-        try {
-          sessionStorage.setItem("visited_test_page2", "1");
-        } catch (e) {}
-        window.name = "visited_test_page2";
-
-        const currentUrl = encodeURIComponent(window.location.href);
-        const redirectUrl = targetBase + "?return_url=" + currentUrl;
-        
-        window.location.replace(redirectUrl);
-      }
-    })();
-  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -64,8 +32,10 @@
   </style>
 </head>
 <body>
+
   <div class="box">
     테스트 페이지
   </div>
+
 </body>
 </html>
